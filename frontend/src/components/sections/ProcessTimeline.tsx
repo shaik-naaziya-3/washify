@@ -6,6 +6,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PROCESS_STAGES } from '@/lib/data';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import { SectionBackground } from '@/components/backgrounds';
+import {
+  DeliveryConciergeAnimation,
+  FoldingTowelSequence,
+  HangingShirtsSway,
+  IroningSteamAnimation,
+  WashingDrumAnimation,
+} from '@/components/laundry';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -71,14 +78,25 @@ export function ProcessTimeline() {
               </p>
             </ScrollReveal>
 
-            <div className="mt-10 hidden lg:block rounded-2xl border border-[#2563EB]/15 bg-[#F4F8FF] p-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#2563EB]">
-                Active Stage Telemetry
-              </p>
-              <p className="mt-2 font-serif text-2xl text-[#0A1633]">
-                {PROCESS_STAGES[activeIndex]?.step} — {PROCESS_STAGES[activeIndex]?.title}
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#4B5B76]">
+            <div className="mt-10 hidden lg:block rounded-2xl border border-[#2563EB]/15 bg-[#F4F8FF]/85 backdrop-blur-md p-6">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#2563EB]">
+                    Active Stage Telemetry
+                  </p>
+                  <p className="mt-2 font-serif text-2xl text-[#0A1633]">
+                    {PROCESS_STAGES[activeIndex]?.step} — {PROCESS_STAGES[activeIndex]?.title}
+                  </p>
+                </div>
+                <div className="shrink-0 flex h-24 w-28 items-center justify-center rounded-xl border border-[#2563EB]/12 bg-[#FFFFFF]/80 p-2 overflow-hidden">
+                  {activeIndex === 0 && <DeliveryConciergeAnimation tone="light" variant="emblem" className="scale-75" />}
+                  {activeIndex === 1 && <HangingShirtsSway tone="light" variant="emblem" className="h-20 w-24" />}
+                  {activeIndex === 2 && <WashingDrumAnimation tone="light" variant="emblem" className="h-20 w-20" />}
+                  {activeIndex === 3 && <IroningSteamAnimation tone="light" variant="emblem" className="h-20 w-24" />}
+                  {activeIndex === 4 && <FoldingTowelSequence tone="light" variant="emblem" className="scale-75" />}
+                </div>
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-[#4B5B76]">
                 {PROCESS_STAGES[activeIndex]?.detail}
               </p>
             </div>

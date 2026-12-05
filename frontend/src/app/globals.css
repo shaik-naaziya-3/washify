@@ -172,6 +172,145 @@ body {
   }
 }
 
+/* Laundry-themed continuous animations: hanging shirts, drum spin, steam, bubbles, breeze */
+@keyframes shirtSwaySlow {
+  0%,
+  100% {
+    transform: rotate(-2.6deg) translate3d(-3px, 0, 0);
+  }
+  50% {
+    transform: rotate(2.8deg) translate3d(4px, 2px, 0);
+  }
+}
+
+@keyframes shirtSwayGentle {
+  0%,
+  100% {
+    transform: rotate(1.9deg) translate3d(2px, 0, 0);
+  }
+  50% {
+    transform: rotate(-2.2deg) translate3d(-3px, 1.5px, 0);
+  }
+}
+
+@keyframes breezeFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translate3d(10px, -12px, 0) rotate(1.4deg);
+  }
+}
+
+@keyframes breezeFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(1.1deg);
+  }
+  50% {
+    transform: translate3d(-12px, 10px, 0) rotate(-1.3deg);
+  }
+}
+
+@keyframes drumSpinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes drumSpinReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes steamRiseA {
+  0% {
+    transform: translate3d(0, 14px, 0) scaleX(0.92);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.72;
+  }
+  65% {
+    transform: translate3d(6px, -22px, 0) scaleX(1.08);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-4px, -48px, 0) scaleX(1.16);
+    opacity: 0;
+  }
+}
+
+@keyframes steamRiseB {
+  0% {
+    transform: translate3d(0, 16px, 0) scaleX(0.9);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.62;
+  }
+  70% {
+    transform: translate3d(-7px, -24px, 0) scaleX(1.06);
+    opacity: 0.38;
+  }
+  100% {
+    transform: translate3d(5px, -50px, 0) scaleX(1.18);
+    opacity: 0;
+  }
+}
+
+@keyframes bubbleFloatUp {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.72);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.78;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(6px, -56px, 0) scale(1.08);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-16deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-16deg);
+    opacity: 0;
+  }
+}
+
+@keyframes deliveryGlide {
+  0%,
+  100% {
+    transform: translate3d(-14px, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, -4px, 0);
+  }
+}
+
 .hero-zoom-motion {
   animation: heroImageZoom 24s ease-in-out infinite alternate;
   will-change: transform;
@@ -227,6 +366,65 @@ body {
   will-change: transform;
 }
 
+.animate-shirt-sway-slow {
+  transform-origin: 50% 4%;
+  animation: shirtSwaySlow 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-shirt-sway-gentle {
+  transform-origin: 50% 4%;
+  animation: shirtSwayGentle 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-breeze-a {
+  animation: breezeFloatA 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-breeze-b {
+  animation: breezeFloatB 13.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-drum-spin {
+  transform-origin: center;
+  animation: drumSpinSlow 14s linear infinite;
+  will-change: transform;
+}
+
+.animate-drum-spin-reverse {
+  transform-origin: center;
+  animation: drumSpinReverse 20s linear infinite;
+  will-change: transform;
+}
+
+.animate-steam-a {
+  animation: steamRiseA 5.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-steam-b {
+  animation: steamRiseB 6.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-bubble-up {
+  animation: bubbleFloatUp 4.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-shimmer-sweep {
+  animation: shimmerSweep 6.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-delivery-glide {
+  animation: deliveryGlide 8s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-zoom-motion,
   .float-orb-a,
@@ -238,7 +436,18 @@ body {
   .animate-ambient-a,
   .animate-ambient-b,
   .animate-ambient-c,
-  .animate-soft-gradient {
+  .animate-soft-gradient,
+  .animate-shirt-sway-slow,
+  .animate-shirt-sway-gentle,
+  .animate-breeze-a,
+  .animate-breeze-b,
+  .animate-drum-spin,
+  .animate-drum-spin-reverse,
+  .animate-steam-a,
+  .animate-steam-b,
+  .animate-bubble-up,
+  .animate-shimmer-sweep,
+  .animate-delivery-glide {
     animation: none !important;
   }
 }

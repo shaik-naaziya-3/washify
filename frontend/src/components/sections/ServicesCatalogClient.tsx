@@ -9,6 +9,7 @@ import { fetchServices } from '@/lib/api';
 import { MagneticButton } from '@/components/motion/MagneticButton';
 import { SafeImage } from '@/components/ui/SafeImage';
 import { SectionBackground } from '@/components/backgrounds';
+import { ServiceVisualAnimation } from '@/components/laundry';
 
 const CATEGORIES = [
   'All',
@@ -135,7 +136,7 @@ export function ServicesCatalogClient() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="group flex flex-col overflow-hidden rounded-3xl border border-[#0A1633]/10 bg-[#FFFFFF] transition-all duration-500 hover:border-[#2563EB]/30 hover:shadow-[0_24px_60px_rgba(37,99,235,0.1)]"
+                  className="group flex flex-col overflow-hidden rounded-3xl border border-[#0A1633]/10 bg-[#FFFFFF]/90 backdrop-blur-md transition-all duration-500 hover:border-[#2563EB]/30 hover:shadow-[0_24px_60px_rgba(37,99,235,0.1)]"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#E6EEFA]">
                     <SafeImage
@@ -145,6 +146,8 @@ export function ServicesCatalogClient() {
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="transition-transform duration-700 group-hover:scale-105"
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#060E21]/45 via-transparent to-transparent" />
+                    <ServiceVisualAnimation slug={service.slug} />
                     <div className="absolute left-4 top-4 rounded-full bg-[#FFFFFF]/95 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#0A1633]">
                       {service.category}
                     </div>

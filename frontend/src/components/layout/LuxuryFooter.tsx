@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { SectionBackground } from '@/components/backgrounds';
+import { HangingShirtsSway } from '@/components/laundry';
 
 export function LuxuryFooter() {
   return (
     <footer className="relative overflow-hidden bg-[#060E21] text-[#FFFFFF] border-t border-white/10">
       <SectionBackground preset="footer" tone="dark" />
+      <HangingShirtsSway tone="dark" variant="background" className="opacity-20" />
       <div className="relative z-10 mx-auto max-w-7xl px-6 py-20 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-6">

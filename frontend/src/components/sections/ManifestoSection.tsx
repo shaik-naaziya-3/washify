@@ -4,11 +4,13 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import { ParallaxImage } from '@/components/motion/ParallaxImage';
+import { SectionBackground } from '@/components/backgrounds';
 
 export function ManifestoSection() {
   return (
     <section className="relative overflow-hidden bg-[#FFFFFF] py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <SectionBackground preset="manifesto" tone="light" />
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6 space-y-8">
             <ScrollReveal>
@@ -70,6 +72,13 @@ export function ManifestoSection() {
                 className="rounded-2xl shadow-[0_24px_70px_rgba(6,14,33,0.1)]"
                 intensity={10}
               />
+              {/* Gentle daylight steam shimmer across freshly pressed cotton shirts */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"
+              >
+                <span className="animate-shimmer-sweep absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+              </div>
               <div className="glass-panel absolute -bottom-6 left-4 right-4 sm:left-8 sm:right-auto sm:max-w-xs rounded-2xl p-5 shadow-lg">
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#2563EB]">
                   Atelier Standard

@@ -56,19 +56,22 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-          {PILLARS.map((pillar, i) => (
-            <ScrollReveal key={pillar.code} delay={i * 0.08}>
-              <div className="h-full rounded-3xl border border-[#0A1633]/10 bg-[#F4F8FF]/55 p-8">
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#2563EB]">
-                  {pillar.code}
-                </p>
-                <h2 className="mt-4 font-serif text-3xl text-[#0A1633]">{pillar.title}</h2>
-                <p className="mt-4 text-sm leading-relaxed text-[#4B5B76]">{pillar.body}</p>
-              </div>
-            </ScrollReveal>
-          ))}
+      <section className="relative overflow-hidden bg-[#FFFFFF]">
+        <SectionBackground preset="manifesto" tone="light" />
+        <div className="relative z-10 mx-auto max-w-7xl px-6 py-20 lg:px-10">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            {PILLARS.map((pillar, i) => (
+              <ScrollReveal key={pillar.code} delay={i * 0.08}>
+                <div className="h-full rounded-3xl border border-[#0A1633]/10 bg-[#F4F8FF]/78 backdrop-blur-md p-8">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#2563EB]">
+                    {pillar.code}
+                  </p>
+                  <h2 className="mt-4 font-serif text-3xl text-[#0A1633]">{pillar.title}</h2>
+                  <p className="mt-4 text-sm leading-relaxed text-[#4B5B76]">{pillar.body}</p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -4,11 +4,18 @@ import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import { ParallaxImage } from '@/components/motion/ParallaxImage';
 import { MagneticButton } from '@/components/motion/MagneticButton';
 import { SectionBackground } from '@/components/backgrounds';
+import { IroningSteamAnimation, WashingDrumAnimation } from '@/components/laundry';
 
 export function AtelierParallax() {
   return (
     <section className="relative overflow-hidden bg-[#060E21] py-24 sm:py-32 text-[#FFFFFF]">
       <SectionBackground preset="services" tone="dark" />
+      <WashingDrumAnimation
+        tone="dark"
+        variant="background"
+        className="absolute -right-24 -top-16 opacity-35"
+      />
+      <IroningSteamAnimation tone="dark" variant="background" />
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5 space-y-7">
@@ -55,7 +62,7 @@ export function AtelierParallax() {
           </div>
 
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-            <div className="sm:col-span-7">
+            <div className="sm:col-span-7 relative">
               <ParallaxImage
                 src="/images/steam-finish.jpg"
                 alt="Delicate white steam finishing a tailored wool coat sleeve"
@@ -63,8 +70,11 @@ export function AtelierParallax() {
                 className="rounded-2xl border border-[#60A5FA]/20"
                 intensity={14}
               />
+              <div className="pointer-events-none absolute top-4 left-4 rounded-2xl border border-white/15 bg-[#060E21]/65 p-2 backdrop-blur-md">
+                <IroningSteamAnimation tone="dark" variant="emblem" className="h-20 w-24" />
+              </div>
             </div>
-            <div className="sm:col-span-5 sm:mt-16">
+            <div className="sm:col-span-5 sm:mt-16 relative">
               <ParallaxImage
                 src="/images/cand-drum.jpg"
                 alt="Precision stainless steel honeycomb wash drum inside the Washify atelier"
@@ -72,6 +82,9 @@ export function AtelierParallax() {
                 className="rounded-2xl border border-[#60A5FA]/20"
                 intensity={-10}
               />
+              <div className="pointer-events-none absolute bottom-4 right-4 rounded-full border border-[#60A5FA]/25 bg-[#060E21]/70 p-2 backdrop-blur-md">
+                <WashingDrumAnimation tone="dark" variant="emblem" className="h-20 w-20" />
+              </div>
             </div>
           </div>
         </div>

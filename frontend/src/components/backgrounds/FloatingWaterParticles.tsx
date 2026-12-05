@@ -20,7 +20,7 @@ interface WaterParticle {
   phase: number;
   opacity: number;
   depth: 0 | 1 | 2; // 0 = far, 1 = mid, 2 = near (soft bokeh)
-  tint: 'white' | 'electric' | 'ice';
+  tint: 'white' | 'electric' | 'ice' | 'silver';
 }
 
 const DENSITY_COUNT: Record<NonNullable<FloatingWaterParticlesProps['density']>, number> = {
@@ -95,7 +95,7 @@ export function FloatingWaterParticles({
           ? 0.22 + Math.random() * 0.25
           : 0.14 + Math.random() * 0.18;
 
-      const tints: WaterParticle['tint'][] = ['white', 'electric', 'ice'];
+      const tints: WaterParticle['tint'][] = ['white', 'electric', 'ice', 'silver'];
       return {
         x: Math.random() * (width || 1200),
         y: Math.random() * (height || 700),
@@ -145,10 +145,12 @@ export function FloatingWaterParticles({
       if (tone === 'dark') {
         if (tint === 'white') return '255, 255, 255';
         if (tint === 'ice') return '147, 197, 253';
+        if (tint === 'silver') return '203, 213, 225';
         return '59, 130, 246';
       }
       if (tint === 'white') return '96, 165, 250';
-      if (tint === 'ice') return '59, 130, 246';
+      if (tint === 'ice') return '147, 197, 253';
+      if (tint === 'silver') return '148, 163, 184';
       return '37, 99, 235';
     };
 

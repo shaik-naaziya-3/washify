@@ -14,6 +14,7 @@ import {
 } from '@/lib/data';
 import { createBooking, fetchServices } from '@/lib/api';
 import { MagneticButton } from '@/components/motion/MagneticButton';
+import { SectionBackground } from '@/components/backgrounds';
 
 const TIERS = [
   {
@@ -142,11 +143,12 @@ export function BookingConciergeClient() {
 
   if (confirmed) {
     return (
-      <div className="min-h-screen bg-[#FFFFFF] pt-36 pb-24 px-6">
+      <div className="relative overflow-hidden min-h-screen bg-[#FFFFFF] pt-36 pb-24 px-6">
+        <SectionBackground preset="booking" tone="light" />
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mx-auto max-w-2xl rounded-3xl border border-[#0A1633]/10 bg-[#FFFFFF] p-8 sm:p-12 shadow-[0_24px_70px_rgba(6,14,33,0.08)]"
+          className="relative z-10 mx-auto max-w-2xl rounded-3xl border border-[#0A1633]/10 bg-[#FFFFFF]/92 backdrop-blur-md p-8 sm:p-12 shadow-[0_24px_70px_rgba(6,14,33,0.08)]"
         >
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#2563EB] text-white shadow-[0_8px_24px_rgba(37,99,235,0.35)]">
             <Check className="h-5 w-5" />
@@ -211,8 +213,9 @@ export function BookingConciergeClient() {
 
   return (
     <div className="min-h-screen bg-[#FFFFFF]">
-      <section className="bg-[#060E21] pt-36 pb-16 text-[#FFFFFF]">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <section className="relative overflow-hidden bg-[#060E21] pt-36 pb-16 text-[#FFFFFF]">
+        <SectionBackground preset="services" tone="dark" />
+        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
           <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#60A5FA]">
             Concierge Scheduling
           </p>
@@ -225,12 +228,14 @@ export function BookingConciergeClient() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
-        <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left Form Columns */}
-          <div className="lg:col-span-7 space-y-10">
-            {/* Step 1: Select Services */}
-            <div className="rounded-3xl border border-[#0A1633]/10 bg-[#FFFFFF] p-6 sm:p-8">
+      <section className="relative overflow-clip bg-[#FFFFFF]">
+        <SectionBackground preset="booking" tone="light" />
+        <div className="relative z-10 mx-auto max-w-7xl px-6 py-16 lg:px-10">
+          <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            {/* Left Form Columns */}
+            <div className="lg:col-span-7 space-y-10">
+              {/* Step 1: Select Services */}
+              <div className="rounded-3xl border border-[#0A1633]/10 bg-[#FFFFFF]/90 backdrop-blur-md p-6 sm:p-8 shadow-[0_14px_40px_rgba(6,14,33,0.04)]">
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#2563EB]">
                 01 / Select Garments &amp; Protocols
               </p>
@@ -272,7 +277,7 @@ export function BookingConciergeClient() {
             </div>
 
             {/* Step 2: Care Tier & Window */}
-            <div className="rounded-3xl border border-[#0A1633]/10 bg-[#FFFFFF] p-6 sm:p-8 space-y-6">
+            <div className="rounded-3xl border border-[#0A1633]/10 bg-[#FFFFFF]/90 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-[0_14px_40px_rgba(6,14,33,0.04)]">
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#2563EB]">
                 02 / Care Speed &amp; Arrival Window
               </p>
@@ -341,7 +346,7 @@ export function BookingConciergeClient() {
             </div>
 
             {/* Step 3: Residence & Notes */}
-            <div className="rounded-3xl border border-[#0A1633]/10 bg-[#FFFFFF] p-6 sm:p-8 space-y-5">
+            <div className="rounded-3xl border border-[#0A1633]/10 bg-[#FFFFFF]/90 backdrop-blur-md p-6 sm:p-8 space-y-5 shadow-[0_14px_40px_rgba(6,14,33,0.04)]">
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#2563EB]">
                 03 / Residence &amp; Care Notes
               </p>
@@ -514,7 +519,8 @@ export function BookingConciergeClient() {
               </div>
             </div>
           </div>
-        </form>
+          </form>
+        </div>
       </section>
     </div>
   );

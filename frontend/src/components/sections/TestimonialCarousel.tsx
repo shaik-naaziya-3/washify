@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Quote } from 'lucide-react';
 import { WashifyTestimonial } from '@/lib/data';
 import { fetchTestimonials } from '@/lib/api';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
+import { SectionBackground } from '@/components/backgrounds';
 import { useReducedMotionConfig } from '@/hooks/useReducedMotionConfig';
 
 interface TestimonialCarouselProps {
@@ -62,7 +63,7 @@ export function TestimonialCarousel({ testimonials }: TestimonialCarouselProps) 
     <section
       tabIndex={0}
       aria-label="Client testimonials"
-      className="bg-[#FFFFFF] py-24 sm:py-32 focus:outline-none"
+      className="relative overflow-hidden bg-[#FFFFFF] py-24 sm:py-32 focus:outline-none"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -72,7 +73,8 @@ export function TestimonialCarousel({ testimonials }: TestimonialCarouselProps) 
         if (e.key === 'ArrowLeft') prev();
       }}
     >
-      <div className="mx-auto max-w-5xl px-6 lg:px-10">
+      <SectionBackground preset="testimonials" tone="light" />
+      <div className="relative z-10 mx-auto max-w-5xl px-6 lg:px-10">
         <ScrollReveal>
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
             <div>
@@ -107,7 +109,7 @@ export function TestimonialCarousel({ testimonials }: TestimonialCarouselProps) 
 
         <div
           aria-live="polite"
-          className="relative mt-12 min-h-[260px] rounded-3xl border border-[#0A1633]/10 bg-[#F4F8FF]/55 p-8 sm:p-12 shadow-[0_20px_60px_rgba(6,14,33,0.06)] overflow-hidden"
+          className="relative mt-12 min-h-[260px] rounded-3xl border border-[#0A1633]/10 bg-[#FFFFFF]/82 backdrop-blur-md p-8 sm:p-12 shadow-[0_20px_60px_rgba(6,14,33,0.06)] overflow-hidden"
         >
           <Quote className="h-8 w-8 text-[#2563EB]/60 mb-6" />
 

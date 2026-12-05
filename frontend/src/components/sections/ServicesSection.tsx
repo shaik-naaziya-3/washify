@@ -9,6 +9,7 @@ import { fetchServices } from '@/lib/api';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import { SafeImage } from '@/components/ui/SafeImage';
 import { SectionBackground } from '@/components/backgrounds';
+import { ServiceVisualAnimation } from '@/components/laundry';
 import { useReducedMotionConfig } from '@/hooks/useReducedMotionConfig';
 
 interface ServicesSectionProps {
@@ -81,7 +82,7 @@ export function ServicesSection({ services }: ServicesSectionProps) {
               variants={cardVariants}
               whileHover={prefersReducedMotion ? undefined : { y: -4 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative flex flex-col overflow-hidden rounded-3xl border border-[#0A1633]/10 bg-[#FFFFFF] transition-all duration-500 hover:border-[#2563EB]/30 hover:shadow-[0_24px_60px_rgba(37,99,235,0.12)]"
+              className="group relative flex flex-col overflow-hidden rounded-3xl border border-[#0A1633]/10 bg-[#FFFFFF]/90 backdrop-blur-md transition-all duration-500 hover:border-[#2563EB]/30 hover:shadow-[0_24px_60px_rgba(37,99,235,0.12)]"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E6EEFA]">
                 <SafeImage
@@ -92,6 +93,7 @@ export function ServicesSection({ services }: ServicesSectionProps) {
                   className="object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#060E21]/55 via-transparent to-transparent opacity-75" />
+                <ServiceVisualAnimation slug={service.slug} />
                 <div className="absolute left-4 top-4 flex items-center gap-2">
                   <span className="rounded-full bg-[#FFFFFF]/95 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#0A1633] backdrop-blur-md">
                     0{idx + 1} · {service.title}

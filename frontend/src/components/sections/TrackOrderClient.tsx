@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { Search, CheckCircle2, Circle } from 'lucide-react';
 import { fetchBookingByCode } from '@/lib/api';
 import { PROCESS_STAGES, WashifyBooking, formatPrice } from '@/lib/data';
+import { SectionBackground } from '@/components/backgrounds';
 
 const STATUS_TO_STEP: Record<string, number> = {
   'Scheduled for Collection': 0,
@@ -61,8 +62,9 @@ export function TrackOrderClient() {
 
   return (
     <div className="min-h-screen bg-[#FFFFFF]">
-      <section className="bg-[#060E21] pt-36 pb-16 text-[#FFFFFF]">
-        <div className="mx-auto max-w-4xl px-6 lg:px-10">
+      <section className="relative overflow-hidden bg-[#060E21] pt-36 pb-16 text-[#FFFFFF]">
+        <SectionBackground preset="water" tone="dark" />
+        <div className="relative z-10 mx-auto max-w-4xl px-6 lg:px-10">
           <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#60A5FA]">
             Live Concierge Telemetry
           </p>
@@ -102,19 +104,21 @@ export function TrackOrderClient() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-6 py-16 lg:px-10">
-        {error && (
-          <div className="rounded-2xl border border-[#0A1633]/15 bg-[#F4F8FF] p-6 text-sm text-[#4B5B76]">
-            {error}
-          </div>
-        )}
+      <section className="relative overflow-hidden bg-[#FFFFFF]">
+        <SectionBackground preset="manifesto" tone="light" />
+        <div className="relative z-10 mx-auto max-w-4xl px-6 py-16 lg:px-10">
+          {error && (
+            <div className="rounded-2xl border border-[#0A1633]/15 bg-[#F4F8FF]/90 backdrop-blur-md p-6 text-sm text-[#4B5B76]">
+              {error}
+            </div>
+          )}
 
-        {booking && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="rounded-3xl border border-[#0A1633]/10 bg-[#FFFFFF] p-8 sm:p-10 shadow-[0_20px_60px_rgba(6,14,33,0.06)]"
-          >
+          {booking && (
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="rounded-3xl border border-[#0A1633]/10 bg-[#FFFFFF]/92 backdrop-blur-md p-8 sm:p-10 shadow-[0_20px_60px_rgba(6,14,33,0.06)]"
+            >
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#0A1633]/10 pb-6">
               <div>
                 <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#2563EB]">
@@ -178,8 +182,9 @@ export function TrackOrderClient() {
                 </div>
               </div>
             )}
-          </motion.div>
-        )}
+            </motion.div>
+          )}
+        </div>
       </section>
     </div>
   );
