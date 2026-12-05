@@ -1,0 +1,17 @@
+{
+  "name": "washify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WASHIFY — Luxury Garment & Laundry Atelier (Root Workspace Runner)",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "dev:api": "npm --prefix server run dev",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "install:all": "npm install && npm --prefix server install && npm --prefix frontend install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
