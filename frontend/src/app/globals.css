@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+:root {
+  --bg-white: #ffffff;
+  --bg-ice: #f4f8ff;
+  --ink-navy: #0a1633;
+  --ink-muted: #4b5b76;
+  --navy-abyss: #060e21;
+  --electric-blue: #2563eb;
+  --electric-glow: #60a5fa;
+  --font-cormorant: 'Cormorant Garamond';
+  --font-jakarta: 'Plus Jakarta Sans';
+  --font-jetbrains: 'JetBrains Mono';
+}
+
+@theme inline {
+  --color-background: var(--bg-white);
+  --color-foreground: var(--ink-navy);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-white);
+  color: var(--ink-navy);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(37, 99, 235, 0.22);
+  color: #060e21;
+}
+
+/* Smooth glass reflection surfaces */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(37, 99, 235, 0.14);
+}
+
+.glass-panel-dark {
+  background: rgba(6, 14, 33, 0.68);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(96, 165, 250, 0.22);
+}
+
+/* Subtle Hero image Ken Burns zoom and CSS floating translucent elements */
+@keyframes heroImageZoom {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.075) translate3d(-0.6%, -0.8%, 0);
+  }
+}
+
+@keyframes floatTranslucentA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(22px, -28px, 0) scale(1.06);
+    opacity: 0.52;
+  }
+}
+
+@keyframes floatTranslucentB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(-26px, 20px, 0) rotate(6deg);
+    opacity: 0.4;
+  }
+}
+
+/* Continuous GPU-accelerated background animations */
+@keyframes liquidWaveSlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes liquidWaveSlideReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes liquidWaveBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scaleY(1.04);
+  }
+}
+
+@keyframes ambientDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(6%, -5%, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-4%, 6%, 0) scale(0.95);
+  }
+}
+
+@keyframes ambientDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  40% {
+    transform: translate3d(-7%, 5%, 0) scale(1.1);
+  }
+  75% {
+    transform: translate3d(5%, -6%, 0) scale(0.96);
+  }
+}
+
+@keyframes ambientDriftC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(8%, 4%, 0) scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+@keyframes softBlueGradientFlow {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(6%, 4%, 0) scale(1.08) rotate(3deg);
+  }
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1) rotate(0deg);
+  }
+}
+
+.hero-zoom-motion {
+  animation: heroImageZoom 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.float-orb-a {
+  animation: floatTranslucentA 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.float-orb-b {
+  animation: floatTranslucentB 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-liquid-wave-slow {
+  animation: liquidWaveSlide 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-liquid-wave-mid {
+  animation: liquidWaveSlideReverse 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-liquid-wave-fast {
+  animation: liquidWaveSlide 18s linear infinite;
+  will-change: transform;
+}
+
+.animate-liquid-bob {
+  animation: liquidWaveBob 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ambient-a {
+  animation: ambientDriftA 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ambient-b {
+  animation: ambientDriftB 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ambient-c {
+  animation: ambientDriftC 19s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-soft-gradient {
+  animation: softBlueGradientFlow 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-zoom-motion,
+  .float-orb-a,
+  .float-orb-b,
+  .animate-liquid-wave-slow,
+  .animate-liquid-wave-mid,
+  .animate-liquid-wave-fast,
+  .animate-liquid-bob,
+  .animate-ambient-a,
+  .animate-ambient-b,
+  .animate-ambient-c,
+  .animate-soft-gradient {
+    animation: none !important;
+  }
+}
